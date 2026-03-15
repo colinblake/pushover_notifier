@@ -1,10 +1,10 @@
-"""Tests for copilot_notifier.notifier."""
+"""Tests for pushover_notifier.notifier."""
 
 from unittest.mock import patch, MagicMock
 
 import pytest
 
-from copilot_notifier.notifier import notify
+from pushover_notifier.notifier import notify
 
 
 @pytest.fixture(autouse=True)
@@ -23,7 +23,7 @@ class TestNotify:
         mock_resp.json.return_value = {"status": 1, "request": "abc123"}
         mock_resp.raise_for_status.return_value = None
 
-        with patch("copilot_notifier.notifier.requests.post", return_value=mock_resp) as mock_post:
+        with patch("pushover_notifier.notifier.requests.post", return_value=mock_resp) as mock_post:
             result = notify(
                 "Build done",
                 api_token="fake-token",
@@ -44,7 +44,7 @@ class TestNotify:
         mock_resp.json.return_value = {"status": 1}
         mock_resp.raise_for_status.return_value = None
 
-        with patch("copilot_notifier.notifier.requests.post", return_value=mock_resp) as mock_post:
+        with patch("pushover_notifier.notifier.requests.post", return_value=mock_resp) as mock_post:
             notify(
                 "Done!",
                 title="Custom Title",
@@ -72,7 +72,7 @@ class TestNotify:
         import requests as req
 
         with patch(
-            "copilot_notifier.notifier.requests.post",
+            "pushover_notifier.notifier.requests.post",
             side_effect=req.ConnectionError("no network"),
         ):
             result = notify("test", api_token="t", user_key="u")
@@ -89,7 +89,7 @@ class TestNotify:
         mock_resp.json.return_value = {"status": 1}
         mock_resp.raise_for_status.return_value = None
 
-        with patch("copilot_notifier.notifier.requests.post", return_value=mock_resp) as mock_post:
+        with patch("pushover_notifier.notifier.requests.post", return_value=mock_resp) as mock_post:
             result = notify("from env")
 
         assert result["success"] is True

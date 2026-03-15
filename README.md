@@ -1,4 +1,4 @@
-# Copilot Notifier
+# Pushover Notifier
 
 Push notifications for task completion via [Pushover](https://pushover.net/).
 
@@ -7,8 +7,8 @@ Push notifications for task completion via [Pushover](https://pushover.net/).
 ### 1. Create the conda environment
 
 ```bash
-conda create -n copilot_notifier python=3.12
-conda activate copilot_notifier
+conda create -n pushover_notifier python=3.12
+conda activate pushover_notifier
 pip install -e ".[dev]"
 ```
 
@@ -24,7 +24,7 @@ PUSHOVER_USER_KEY=your_user_key
 ## Usage
 
 ```python
-from copilot_notifier import notify
+from pushover_notifier import notify
 
 # Basic notification
 result = notify("Training complete!")
@@ -48,15 +48,15 @@ result = notify("Build failed!", title="CI Alert", priority=1)
 ## Testing
 
 ```bash
-conda activate copilot_notifier
+conda activate pushover_notifier
 pytest tests/ -v
 ```
 
 ## Project Structure
 
 ```
-copilot_notifier/
-├── copilot_notifier/
+pushover_notifier/
+├── pushover_notifier/
 │   ├── __init__.py       # Package exports
 │   └── notifier.py       # Core notify() function
 ├── tests/
